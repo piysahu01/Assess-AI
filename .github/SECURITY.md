@@ -14,4 +14,4 @@ Include:
 - Do not publicly disclose vulnerabilities until they are fixed
 - We'll acknowledge and respond as quickly as possible
 
-Thank you for helping keep the project secure.
+Thank you for helping in keeping the project secured.
