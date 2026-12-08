@@ -15,7 +15,7 @@ class Database:
         uri = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
         self.client = MongoClient(uri)
         # Match backend: "interview-platform"
-        self.db = self.client["interview_platform"]
+        self.db = self.client["interview-platform"]
         
         self.sessions = self.db["sessions"]
         self.questions = self.db["questions"]

@@ -103,28 +103,37 @@ Rules:
   );
 
   // Agent speech → transcript
-  session.on(
-    voice.AgentSessionEventTypes.ConversationItemAdded,
-    async (event: voice.ConversationItemAddedEvent) => {
-      const item = event.item;
-      if (item.role !== 'assistant') return;
+  
+// Agent speech → transcript
+session.on(
+  voice.AgentSessionEventTypes.ConversationItemAdded,
+  async (event: voice.ConversationItemAddedEvent) => {
+    const item = event.item;
 
-      const text =
-        typeof item.content === 'string'
-          ? item.content
-          : item.content.find((c): c is string => typeof c === 'string');
+    // Ignore handoff items that are not chat messages
+    if (!('role' in item) || item.role !== 'assistant') return;
 
-      if (!text) return;
+    const content = item.content;
 
-      console.log(`🤖 AGENT: ${text}`);
+    const text =
+      typeof content === 'string'
+        ? content
+        : content.find(
+            (c: unknown): c is string => typeof c === 'string'
+          );
 
-      await sessionRepository.addTranscript(sessionId, {
-        role: 'assistant',
-        content: text,
-        timestamp: new Date(),
-      });
-    }
-  );
+    if (!text) return;
+
+    console.log(`🤖 AGENT: ${text}`);
+
+    await sessionRepository.addTranscript(sessionId, {
+      role: 'assistant',
+      content: text,
+      timestamp: new Date(),
+    });
+  }
+);
+
 
   /* -------------------- KEEP ALIVE -------------------- */
   await new Promise<void>(() => {});
