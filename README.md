@@ -1,120 +1,141 @@
 # Assess.AI
 
-Assess.AI is an AI-powered interview practice platform designed to help candidates prepare for technical interviews through real-time voice interactions and AI-based evaluation.
+Assess.AI is an AI-powered interview practice platform that helps users practise technical interviews through a real-time voice-based interview experience and receive an assessment of their responses.
 
 ## Features
-- AI-powered mock interviews
-- Real-time voice interaction with an AI interviewer
-- Interview transcripts
-- Coding editor for writing and discussing solutions
-- Automated interview evaluation
-- Feedback on strengths and areas for improvement
+
+- Real-time voice interview experience
+- AI-led interview questions and follow-up interaction
+- Interview session management
+- Response assessment and interview results
+- Question data managed through the backend
+- Web-based interface for starting and reviewing interviews
 
 ## Tech Stack
 
-**Frontend:** Next.js, React, TypeScript, Tailwind CSS
-
-**Backend:** Node.js, Express.js, TypeScript
-
-**AI Voice Agent:** Python, LiveKit
-
-**Database:** MongoDB, Redis
-
-**AI Services:** Groq, Deepgram, ElevenLabs
+| Area | Technologies |
+|---|---|
+| Frontend | Next.js 15, React, TypeScript, Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| Database | MongoDB |
+| Cache / Session Support | Redis |
+| Voice and Real-time Communication | LiveKit |
+| Speech Services | Deepgram, ElevenLabs |
+| AI Agent | Python, LiveKit Agents |
 
 ## Project Structure
 
 ```text
 Assess-AI/
-├── frontend/    # Next.js frontend
-├── backend/     # Express.js backend
 ├── agent/       # Python LiveKit voice agent
+├── backend/     # Express and TypeScript API
+├── frontend/    # Next.js application
+├── .gitignore
 ├── README.md
-└── LICENSE
+├── start.bat
+├── stop.bat
+└── install.bat
 ```
 
-## Getting Started
+## Prerequisites
 
-### Prerequisites
-- Node.js
-- Python
+Install the following before running the project:
+
+- Node.js and npm
+- Python 3.12 or a compatible version
 - MongoDB
 - Redis
+- Git
 
-### Installation
+You will also need the service credentials required by your configured AI and speech providers.
 
-**1. Clone the repository**
+## Environment Configuration
 
-```bash
-git clone https://github.com/piysahu01/Assess-AI.git
-cd Assess-AI
-```
+Create local environment files using the supplied examples:
 
-**2. Install backend dependencies**
+- `backend/.env.example` → `backend/.env`
+- `frontend/.env.example` → `frontend/.env.local`
+- `agent/.env.example` → `agent/.env`
 
-```bash
+Fill in the required values in each local file.
+
+**Do not commit `.env` files or publish API keys, tokens, or passwords.**
+
+## Installation
+
+Open a terminal in the project root and install each component's dependencies.
+
+### Backend
+
+```powershell
 cd backend
 npm install
 ```
 
-**3. Install frontend dependencies**
+### Frontend
 
-```bash
-cd ../frontend
+```powershell
+cd ..\frontend
 npm install
 ```
 
-**4. Install Python agent dependencies**
-
-```bash
-cd ../agent
-python -m venv .venv
-```
-
-Activate the virtual environment and install dependencies:
+### Python Agent
 
 ```powershell
-.\.venv\Scripts\activate
+cd ..\agent
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### Environment Configuration
-
-Create the required environment files using the provided `.env.example` templates.
-
-Configure your MongoDB, Redis, LiveKit, Groq, Deepgram, and ElevenLabs credentials as required by each service.
-
-Never commit API keys or environment files to GitHub.
-
 ## Running the Project
 
-Start each service in a separate terminal.
+Run each component in a separate terminal.
 
-**Backend**
-```bash
+### 1. Start the Backend
+
+```powershell
 cd backend
-npm run seed
 npm run dev
 ```
 
-**Frontend**
-```bash
+If your backend scripts differ, check `backend/package.json` for the available development command.
+
+### 2. Start the Frontend
+
+```powershell
 cd frontend
 npm run dev
 ```
 
-**AI Voice Agent**
-```bash
+The Next.js application is typically available at:
+
+`http://localhost:3000`
+
+### 3. Start the Voice Agent
+
+```powershell
 cd agent
+.\.venv\Scripts\Activate.ps1
 python agent.py dev
 ```
 
-## Local URLs
+The backend, database services, frontend, and voice agent must be configured and running for the complete interview flow.
 
-- Frontend: http://localhost:3000
-- Backend: http://localhost:5000
-- Backend Health: http://localhost:5000/health
+## Build the Backend
 
-## License
+```powershell
+cd backend
+npm run build
+```
 
-This project is licensed under the MIT License.
+## Notes
+
+- Keep credentials in local environment files; never add them to Git.
+- Use the `.env.example` files as templates and keep them free of real secrets.
+- Check the individual `README.md` files inside `backend/` and `agent/` for component-specific details.
+- Available scripts may vary; `package.json` is the source of truth for backend and frontend commands.
+
+## Repository
+
+GitHub: https://github.com/piysahu01/Assess-AI
