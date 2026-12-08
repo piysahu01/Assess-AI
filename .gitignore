@@ -2,3 +2,18 @@ plan.md
 Future_InterviewPage_UI.png
 BACKEND_COMPLETE.md
 INTEGRATION_COMPLETE.md
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build output
+.next/
+dist/
+__pycache__/
+*.pyc
